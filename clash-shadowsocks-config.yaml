@@ -1,0 +1,21 @@
+proxies:
+  - name: "SS-Tencent-Server"
+    type: ss
+    server: 43.133.68.17
+    port: 8388
+    cipher: chacha20-ietf-poly1305
+    password: "oRlhsMk5nlKi"
+    udp: true
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - "SS-Tencent-Server"
+      - DIRECT
+
+rules:
+  - DOMAIN-SUFFIX,google.com,PROXY
+  - DOMAIN-SUFFIX,youtube.com,PROXY
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
